@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard Penjadwalan Hemodialisis - Data Sintetis">
+  <title>RENALIS — Dashboard HD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-mark">R</div>
+
+    <div class="brand-copy">
+      <strong>RENALIS</strong>
+      <span>HD CONTROL</span>
+    </div>
+
+    <nav>
+      <a class="active" href="#overview">Overview</a>
+      <a href="#jadwal">Jadwal HD</a>
+      <a href="#mesin">Mesin HD</a>
+      <a href="#peringatan">Peringatan</a>
+    </nav>
+
+    <div class="side-note">
+      <span>DATASET</span>
+      <strong>20 PASIEN • 100% SINTETIS</strong>
+      <small>Praktikum RMIK • Kelompok</small>
+    </div>
+  </aside>
+
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <header class="hero" id="overview">
+
+      <div>
+        <p class="kicker">PRAKTIKUM • MANAJEMEN JADWAL</p>
+
+        <h1>Dashboard Hemodialisis</h1>
+
+        <p class="hero-sub">
+          Pantau slot pasien, kesiapan mesin, dan risiko bentrok
+          dalam satu layar.
+        </p>
+      </div>
+
+      <div class="date-panel">
+        <span>HARI INI</span>
+        <strong id="currentDate">-</strong>
+        <small>20 pasien • 6 mesin HD</small>
+      </div>
+
+    </header>
+
+
+    <!-- FITUR RISK WATCH -->
+    <section class="alert-strip" id="peringatan">
+
+      <div class="alert-icon">!</div>
+
+      <div class="alert-content">
+        <strong>Fitur baru: Risk Watch</strong>
+
+        <span>
+          Aktifkan untuk menampilkan hanya jadwal yang perlu perhatian.
+        </span>
+
+        <!-- INI YANG TADI HILANG -->
+        <div id="riskModeLabel" class="risk-mode-label">
+          Menampilkan semua jadwal
+        </div>
+      </div>
+
+      <button
+        id="riskBtn"
+        class="risk-btn"
+        type="button"
+        aria-pressed="false"
+      >
+        Fokus Risiko: OFF
+      </button>
+
+    </section>
+
+
+    <!-- SESI -->
+    <section class="session-cards">
+
+      <!-- PAGI -->
+      <article class="session-card morning">
+
+        <div class="session-head">
+
+          <div>
+            <span class="session-tag">SESI 01</span>
+            <h2>Pagi</h2>
+          </div>
+
+          <span class="session-time">
+            07.00—11.00
+          </span>
+
+        </div>
+
+        <div class="session-number">
+          <strong id="pagiCount">0</strong>
+          <span>pasien aktif/terjadwal</span>
+        </div>
+
+        <div class="session-progress">
+          <div id="pagiBar"></div>
+        </div>
+
+        <small id="pagiText">
+          0 / 10 kapasitas
+        </small>
+
+      </article>
+
+
+      <!-- SIANG -->
+      <article class="session-card afternoon">
+
+        <div class="session-head">
+
+          <div>
+            <span class="session-tag">SESI 02</span>
+            <h2>Siang</h2>
+          </div>
+
+          <span class="session-time">
+            12.00—16.00
+          </span>
+
+        </div>
+
+        <div class="session-number">
+          <strong id="siangCount">0</strong>
+          <span>pasien aktif/terjadwal</span>
+        </div>
+
+        <div class="session-progress">
+          <div id="siangBar"></div>
+        </div>
+
+        <small id="siangText">
+          0 / 10 kapasitas
+        </small>
+
+      </article>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+    <section class="metrics">
+
+      <div>
+        <span>Total</span>
+        <strong id="countTotal">0</strong>
+      </div>
+
+      <div>
+        <span>Selesai</span>
+        <strong id="countSelesai">0</strong>
+      </div>
+
+      <div>
+        <span>Berlangsung</span>
+        <strong id="countBerlangsung">0</strong>
+      </div>
+
+      <div>
+        <span>Menunggu</span>
+        <strong id="countMenunggu">0</strong>
+      </div>
+
+      <div>
+        <span>Terlambat</span>
+        <strong id="countTerlambat">0</strong>
+      </div>
+
+      <div>
+        <span>Batal</span>
+        <strong id="countBatal">0</strong>
+      </div>
+
+    </section>
+
+
+    <!-- JADWAL -->
+    <section class="panel" id="jadwal">
+
+      <div class="panel-title">
+
+        <div>
+          <span class="kicker">LIVE SCHEDULE</span>
+          <h2>Jadwal Pasien</h2>
+        </div>
+
+        <span class="result-count">
+          <b id="visibleCount">20</b> baris
+        </span>
+
+      </div>
+
+
+      <!-- FILTER -->
+      <div class="filters">
+
+        <label>
+          Sesi
+          <select id="filterSession">
+            <option value="Semua">Semua sesi</option>
+            <option value="Pagi">Pagi</option>
+            <option value="Siang">Siang</option>
+          </select>
+        </label>
+
+
+        <label>
+          Status
+          <select id="filterStatus">
+            <option value="Semua">Semua status</option>
+            <option value="Terjadwal">Terjadwal</option>
+            <option value="Menunggu">Menunggu</option>
+            <option value="Berlangsung">Berlangsung</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Terlambat">Terlambat</option>
+            <option value="Batal">Batal</option>
+          </select>
+        </label>
+
+
+        <label>
+          Mesin
+          <select id="filterMachine">
+            <option value="Semua">Semua mesin</option>
+          </select>
+        </label>
+
+
+        <label class="search">
+          Cari pasien
+          <input
+            id="searchPatient"
+            type="search"
+            placeholder="P001"
+          >
+        </label>
+
+
+        <button
+          id="resetBtn"
+          class="reset"
+          type="button"
+        >
+          Reset
+        </button>
+
+      </div>
+
+
+      <!-- TABLE -->
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Pasien</th>
+              <th>Sesi</th>
+              <th>Mesin</th>
+              <th>Mulai</th>
+              <th>Selesai</th>
+              <th>Status</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+
+          <tbody id="scheduleBody"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- MESIN + PERINGATAN -->
+    <section class="bottom-grid">
+
+
+      <!-- MESIN -->
+      <article class="panel" id="mesin">
+
+        <div class="panel-title">
+
+          <div>
+            <span class="kicker">EQUIPMENT</span>
+            <h2>Kesiapan Mesin HD</h2>
+          </div>
+
+          <span class="machine-count">
+            6 unit
+          </span>
+
+        </div>
+
+        <div
+          id="machineGrid"
+          class="machine-grid"
+        ></div>
+
+      </article>
+
+
+      <!-- PERINGATAN -->
+      <article class="panel">
+
+        <div class="panel-title">
+
+          <div>
+            <span class="kicker">RISK WATCH</span>
+            <h2>Peringatan Sistem</h2>
+          </div>
+
+        </div>
+
+        <div
+          id="warningArea"
+          class="warning-list"
+        ></div>
+
+      </article>
+
+    </section>
+
+
+    <!-- CATATAN -->
+    <section class="ethics">
+
+      <strong>Catatan data:</strong>
+
+      seluruh kode pasien, jadwal, status, dan mesin
+      merupakan data sintetis untuk keperluan praktikum.
+      Tidak menggunakan identitas pasien nyata.
+
+    </section>
+
+  </main>
+
+
+  <footer>
+    RENALIS • Dashboard HD Praktikum Kelompok 9A • Ketua/Analis kebutuhan: Fidda Farikha Damayanti
+Analis data MIK: Nabilla Dwi Amalia 
+UI/UX: Muhammad Anshar Razan
+Front-end: Sazkia Mirna Akhza Rifa
+Deployment & dokumentasi: Mutiara Ramadhani Wicaksono • RMIK
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
